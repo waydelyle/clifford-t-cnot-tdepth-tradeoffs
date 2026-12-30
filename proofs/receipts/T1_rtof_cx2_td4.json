@@ -1,0 +1,18 @@
+{
+ "name": "T1_rtof_cx2_td4",
+ "max_cx": 2,
+ "max_td": 4,
+ "vars": 562,
+ "clauses": 2804,
+ "cnf_sha256": "be8e7ee54f12ab4670a6ba22820fdc49fbe62d7b4b658f35175faa6ec34757a6",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "bcca70d84c860d50ac689ca2ccfc8eb23ee47fd54c4857ea1cbafbc9016a6494",
+ "lrat_bytes": 25406,
+ "strict_verdict": "VERIFIED additions=323 deletions=401 hints=3466 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 0.2,
+ "ok": true
+}

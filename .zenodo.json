@@ -1,0 +1,23 @@
+{
+  "title": "Exact Clifford+T CNOT, T-Count, and T-Depth Trade-Off Circuits and LRAT-Certified Lower Bounds Across 16 Benchmarks",
+  "upload_type": "dataset",
+  "description": "115 exact zero-ancilla, arbitrary-input, all-to-all primitive Clifford+T trade-off circuits across 16 canonical Feynman/Nam benchmarks, verified across all 2^n computational basis columns in exact 128-bit dyadic cyclotomic arithmetic Z[1/2, omega_8] with global phase +1, together with 530 machine-checked LRAT UNSAT lower-bound proofs (485 stream-checked and 45 stored-file checked) and exhaustive Hadamard-chain T-depth lower bounds.",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)",
+      "orcid": "0009-0002-3379-4540"
+    }
+  ],
+  "license": "MIT",
+  "version": "v1.0.0",
+  "keywords": [
+    "Clifford+T synthesis",
+    "quantum circuit optimization",
+    "CNOT count",
+    "T-depth",
+    "SAT",
+    "LRAT certificates",
+    "exact unitary verification"
+  ]
+}

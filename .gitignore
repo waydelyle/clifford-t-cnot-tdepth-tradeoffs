@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+*.lrat
+*.cnf
+*.tmp
+verification/exact_verify
+verification/flags
+proofs/strict_lrat_check

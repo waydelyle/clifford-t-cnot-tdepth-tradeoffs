@@ -1,0 +1,19 @@
+{
+ "name": "V_vbe_center7T_cx8_td7",
+ "max_cx": 8,
+ "max_td": 7,
+ "vars": 2075,
+ "clauses": 12678,
+ "cnf_sha256": "2e737335c9ce9887d34003cf0908d05408f05c2e23a7807ebd200c56e7e90fe2",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "regenerated LRAT, stream-checked",
+ "cadical_exit": 20,
+ "lrat_sha256": "7684b3a983e7751a43978817016fee7c053d00db05716165a42007ecd881c83b",
+ "lrat_bytes": 190929076,
+ "strict_verdict": "VERIFIED additions=248687 deletions=254651 hints=28659448 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 11.1,
+ "ok": true
+}

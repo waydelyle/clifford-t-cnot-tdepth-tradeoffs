@@ -1,0 +1,15 @@
+{
+ "name": "A_exact_w3_cx6_td3",
+ "max_cx": 6,
+ "max_td": 3,
+ "vars": 298,
+ "clauses": 1195,
+ "cnf_sha256": "f561354ce89169c03d897c8fad7334200adbe7a000db7a3ab3547ca6d95be008",
+ "cnf_rebuilt_byte_identical": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "ac47d060cd75d8315b454197a1dd5f1263da0e6eae7b23690783d88df76efa32",
+ "lrat_bytes": 306594,
+ "strict_verdict": "VERIFIED additions=1851 deletions=2191 hints=50631 hints_after_conflict=0",
+ "strict_exit": 0,
+ "ok": true
+}

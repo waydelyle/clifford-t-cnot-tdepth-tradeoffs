@@ -1,0 +1,212 @@
+{
+  "checked_utc": "2026-12-30T06:10:00Z",
+  "notes": "All unitary baselines are exact original-width (zero-ancilla), arbitrary-input unitaries over primitive Clifford+T unless noted. Quarl (OOPSLA 2024, Table 3, Nam gate set) reports CNOT count only without T-depth and is compared on CNOT only. math0 PRs #454, #462, #498, and #499 were open PRs on Foundation-0/math0 as of 2026-12-30 UTC.",
+  "sources": {
+    "feynman": {
+      "url": "https://github.com/meamy/feynman",
+      "role": "Canonical .qc and .qasm benchmark operator definitions"
+    },
+    "math0_pr454": {
+      "url": "https://github.com/Foundation-0/math0/pull/454",
+      "commit": "8b10b516",
+      "status": "open"
+    },
+    "math0_pr462": {
+      "url": "https://github.com/Foundation-0/math0/pull/462",
+      "commit": "c3c04c36",
+      "status": "open",
+      "objective": "lexicographic (T, T-depth, CX)"
+    },
+    "math0_pr498": {
+      "url": "https://github.com/Foundation-0/math0/pull/498",
+      "commit": "62cd1a3a",
+      "timestamp_utc": "2026-12-30T03:20:20Z",
+      "status": "open",
+      "role": "Fixed-width Clifford+T arithmetic trade-offs covering 7 of the 16 benchmarks"
+    },
+    "math0_pr499": {
+      "url": "https://github.com/Foundation-0/math0/pull/499",
+      "commit": "e15f901b",
+      "timestamp_utc": "2026-12-30T04:01:43Z",
+      "status": "open",
+      "role": "Lean formal proof of gf2^4_mult (138, 39, 4) and exact Clifford+T arithmetic circuits"
+    },
+    "qopt": {
+      "url": "https://github.com/seglovmaksim695-creator/qopt",
+      "commit": "f5034614",
+      "note": "Includes both best_unitary files and zero-ancilla measurement-free strict unitary files"
+    },
+    "tokens_for_progress": {
+      "url": "https://www.tokensforprogress.org/campaigns/clifford-t-records",
+      "note": "Public Clifford+T leaderboard; includes mod5_4 (10, 7, 4) artifact art_nc1vny6jjf"
+    },
+    "quarl_2024": {
+      "citation": "Z. Li et al., Quarl: A Learning-Based Quantum Circuit Optimizer, PACMPL OOPSLA 2024 (arXiv:2307.10120), Table 3 (Nam gate set, CNOT count only)"
+    }
+  },
+  "benchmarks": {
+    "mod5_4": {
+      "qubits": 5,
+      "feynman_raw": {"cx": 28, "t": 28},
+      "qopt_unitary": {"cx": 10, "t": 7, "td_dag": 5},
+      "math0_pr462": {"cx": 28, "t": 7, "td_dag": 3},
+      "math0_pr498": [
+        {"cx": 13, "t": 7, "td_dag": 3},
+        {"cx": 12, "t": 7, "td_dag": 4}
+      ],
+      "tokens_for_progress": [{"cx": 10, "t": 7, "td_dag": 4, "artifact": "art_nc1vny6jjf"}],
+      "quarl_cx": 13
+    },
+    "tof_3": {
+      "qubits": 5,
+      "feynman_raw": {"cx": 18, "t": 21},
+      "qopt_unitary": {"cx": 12, "t": 15, "td_dag": 12},
+      "math0_pr462": {"cx": 20, "t": 15, "td_dag": 6},
+      "quarl_cx": 12
+    },
+    "barenco_tof_3": {
+      "qubits": 5,
+      "feynman_raw": {"cx": 24, "t": 28},
+      "qopt_unitary": {"cx": 14, "t": 16, "td_dag": 16},
+      "math0_pr462": {"cx": 24, "t": 16, "td_dag": 8},
+      "quarl_cx": 13
+    },
+    "tof_4": {
+      "qubits": 7,
+      "feynman_raw": {"cx": 30, "t": 35},
+      "qopt_unitary": {"cx": 18, "t": 23, "td_dag": 18},
+      "math0_pr462": {"cx": 36, "t": 23, "td_dag": 8},
+      "quarl_cx": 18
+    },
+    "barenco_tof_4": {
+      "qubits": 7,
+      "feynman_raw": {"cx": 48, "t": 56},
+      "qopt_unitary": {"cx": 24, "t": 24, "td_dag": 24},
+      "math0_pr462": {"cx": 46, "t": 24, "td_dag": 12},
+      "quarl_cx": 24
+    },
+    "mod_mult_55": {
+      "qubits": 9,
+      "feynman_raw": {"cx": 48, "t": 49},
+      "qopt_unitary": {"cx": 39, "t": 35, "td_dag": 19},
+      "math0_pr454": {"cx": 37, "t": 17, "td_dag": 14},
+      "math0_pr462": {"cx": 59, "t": 17, "td_dag": 6},
+      "math0_pr498": [{"cx": 41, "t": 17, "td_dag": 6}],
+      "tokens_for_progress": [{"cx": 46, "t": 18, "td_dag": 11}],
+      "quarl_cx": 36
+    },
+    "tof_5": {
+      "qubits": 9,
+      "feynman_raw": {"cx": 42, "t": 49},
+      "qopt_unitary": {"cx": 24, "t": 31, "td_dag": 24},
+      "math0_pr462": {"cx": 56, "t": 31, "td_dag": 10},
+      "quarl_cx": 24
+    },
+    "barenco_tof_5": {
+      "qubits": 9,
+      "feynman_raw": {"cx": 72, "t": 84},
+      "qopt_unitary": {"cx": 32, "t": 32, "td_dag": 32},
+      "math0_pr462": {"cx": 68, "t": 32, "td_dag": 16},
+      "quarl_cx": 36
+    },
+    "vbe_adder_3": {
+      "qubits": 10,
+      "feynman_raw": {"cx": 70, "t": 70},
+      "qopt_unitary": {"cx": 28, "t": 24, "td_dag": 15},
+      "math0_pr462": {"cx": 55, "t": 23, "td_dag": 9},
+      "math0_pr498": [
+        {"cx": 39, "t": 23, "td_dag": 10},
+        {"cx": 35, "t": 23, "td_dag": 16}
+      ],
+      "quarl_cx": 32
+    },
+    "mod_red_21": {
+      "qubits": 11,
+      "feynman_raw": {"cx": 105, "t": 119},
+      "qopt_unitary": {"cx": 61, "t": 73, "td_dag": 45},
+      "math0_pr462": {"cx": 139, "t": 62, "td_dag": 23},
+      "math0_pr498": [
+        {"cx": 116, "t": 70, "td_dag": 29},
+        {"cx": 90, "t": 70, "td_dag": 50},
+        {"cx": 113, "t": 73, "td_dag": 29},
+        {"cx": 85, "t": 73, "td_dag": 48},
+        {"cx": 106, "t": 79, "td_dag": 33},
+        {"cx": 85, "t": 79, "td_dag": 46}
+      ],
+      "tokens_for_progress": [{"cx": 102, "t": 65, "td_dag": 41}],
+      "quarl_cx": 74
+    },
+    "gf2^4_mult": {
+      "qubits": 12,
+      "feynman_raw": {"cx": 99, "t": 112},
+      "qopt_unitary": {"cx": 86, "t": 68, "td_dag": 28},
+      "qopt_strict_zero_ancilla": [{"cx": 115, "t": 58, "td_dag": 31}],
+      "math0_pr462": {"cx": 359, "t": 39, "td_dag": 4},
+      "math0_pr498": [
+        {"cx": 138, "t": 39, "td_dag": 4},
+        {"cx": 137, "t": 39, "td_dag": 13},
+        {"cx": 133, "t": 39, "td_dag": 14},
+        {"cx": 128, "t": 39, "td_dag": 16}
+      ],
+      "math0_pr499": {"cx": 138, "t": 39, "td_dag": 4, "note": "Lean formal proof"},
+      "tokens_for_progress": [{"cx": 122, "t": 39, "td_dag": 37}],
+      "quarl_cx": 79
+    },
+    "rc_adder_6": {
+      "qubits": 14,
+      "feynman_raw": {"cx": 93, "t": 77},
+      "qopt_unitary": {"cx": 65, "t": 47, "td_dag": 42},
+      "math0_pr454": {"cx": 73, "t": 47, "td_dag": 35},
+      "math0_pr462": {"cx": 109, "t": 47, "td_dag": 14},
+      "math0_pr498": [
+        {"cx": 73, "t": 47, "td_dag": 15},
+        {"cx": 63, "t": 47, "td_dag": 27}
+      ],
+      "quarl_cx": 61
+    },
+    "csla_mux_3": {
+      "qubits": 15,
+      "feynman_raw": {"cx": 80, "t": 70},
+      "qopt_unitary": {"cx": 64, "t": 64, "td_dag": 28},
+      "qopt_strict_zero_ancilla": [
+        {"cx": 70, "t": 64, "td_dag": 25},
+        {"cx": 75, "t": 60, "td_dag": 29},
+        {"cx": 80, "t": 56, "td_dag": 22}
+      ],
+      "math0_pr454": {"cx": 86, "t": 39, "td_dag": 39},
+      "math0_pr462": {"cx": 374, "t": 39, "td_dag": 9},
+      "tokens_for_progress": [{"cx": 169, "t": 40, "td_dag": 34}],
+      "quarl_cx": 63
+    },
+    "gf2^5_mult": {
+      "qubits": 15,
+      "feynman_raw": {"cx": 154, "t": 175},
+      "qopt_unitary": {"cx": 132, "t": 115, "td_dag": 43},
+      "qopt_strict_zero_ancilla": [{"cx": 183, "t": 90, "td_dag": 53}],
+      "math0_pr462": {"cx": 610, "t": 59, "td_dag": 4},
+      "math0_pr498": [
+        {"cx": 244, "t": 59, "td_dag": 4},
+        {"cx": 241, "t": 59, "td_dag": 16},
+        {"cx": 238, "t": 59, "td_dag": 19},
+        {"cx": 232, "t": 59, "td_dag": 20},
+        {"cx": 227, "t": 59, "td_dag": 21}
+      ],
+      "tokens_for_progress": [{"cx": 195, "t": 59, "td_dag": 54}],
+      "quarl_cx": 132
+    },
+    "tof_10": {
+      "qubits": 19,
+      "feynman_raw": {"cx": 102, "t": 119},
+      "qopt_unitary": {"cx": 54, "t": 71, "td_dag": 54},
+      "math0_pr462": {"cx": 136, "t": 71, "td_dag": 20},
+      "quarl_cx": 64
+    },
+    "barenco_tof_10": {
+      "qubits": 19,
+      "feynman_raw": {"cx": 192, "t": 224},
+      "qopt_unitary": {"cx": 72, "t": 72, "td_dag": 72},
+      "math0_pr462": {"cx": 178, "t": 72, "td_dag": 36},
+      "quarl_cx": 102
+    }
+  }
+}

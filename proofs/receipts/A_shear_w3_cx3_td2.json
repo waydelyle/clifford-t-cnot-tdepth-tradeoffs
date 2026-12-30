@@ -1,0 +1,15 @@
+{
+ "name": "A_shear_w3_cx3_td2",
+ "max_cx": 3,
+ "max_td": 2,
+ "vars": 126,
+ "clauses": 499,
+ "cnf_sha256": "56c58f11704f2f733e6cff2d24415256199e3c3a56288daeaa2bf9c690226a49",
+ "cnf_rebuilt_byte_identical": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "f704ff09dc9684fb10032d6ce3e58f01be343f973e6019994d3ae3c8a23635c0",
+ "lrat_bytes": 5467,
+ "strict_verdict": "VERIFIED additions=150 deletions=151 hints=617 hints_after_conflict=0",
+ "strict_exit": 0,
+ "ok": true
+}

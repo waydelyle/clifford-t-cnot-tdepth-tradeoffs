@@ -1,0 +1,18 @@
+{
+ "name": "T1_ccz_cx6_td3",
+ "max_cx": 6,
+ "max_td": 3,
+ "vars": 391,
+ "clauses": 1516,
+ "cnf_sha256": "bd23e5cb605c2d0529e9bfb1202cf21e143302159a80d3c84a8170178a9b00b3",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "ab98ad8b10f9f8ea0953411914db13b3242879bc33289660d8eea3fe85b571af",
+ "lrat_bytes": 344723,
+ "strict_verdict": "VERIFIED additions=2172 deletions=1733 hints=56231 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 0.1,
+ "ok": true
+}

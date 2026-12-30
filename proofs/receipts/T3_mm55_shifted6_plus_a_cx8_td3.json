@@ -1,0 +1,19 @@
+{
+ "name": "T3_mm55_shifted6_plus_a_cx8_td3",
+ "max_cx": 8,
+ "max_td": 3,
+ "vars": 536,
+ "clauses": 2595,
+ "cnf_sha256": "db45ebf35aa22ac394d0f348b0aa0e7d9e949b5832a45007f16351cdf7b65920",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "regenerated LRAT, stream-checked",
+ "cadical_exit": 20,
+ "lrat_sha256": "e38c3a69d052484316125740e3cd077e6ed396d5979c00bde36ee3e732dfbbae",
+ "lrat_bytes": 6607432,
+ "strict_verdict": "VERIFIED additions=30740 deletions=28778 hints=907864 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 1.0,
+ "ok": true
+}

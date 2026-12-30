@@ -1,0 +1,837 @@
+{
+  "title": "Exact Clifford+T Lower Bounds and LRAT-Certified Frontiers",
+  "class_note": "Primitive Clifford+T gate set {cx, h, t, tdg, s, sdg, x, y, z}, original width n (zero ancillas), unrestricted arbitrary inputs, exact wire-DAG T-depth.",
+  "proof_archive": {
+    "total_lrat_proofs": 530,
+    "stream_checked": 485,
+    "stored_file_checked": 45,
+    "summary_label": "530 LRAT UNSAT proofs (485 stream-checked + 45 stored-file checked)",
+    "theorem5_any_td_regenerated_clause1_free": 105,
+    "total_lrat_bytes_checked": 96490844046,
+    "strict_lrat_check_cpp_sha256": "477af338d60ad84cb375b79a88f49f468bbb983ac005f1a1b7e414553bd251ba",
+    "full_py_sha256": "a82217bfbf0668e323b59f14dc1e452ea1bab160435f61d6aee013073f1148ab",
+    "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+    "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+    "hostile_lrat_controls_rejected": "21/21 (10 required + 11 extra)"
+  },
+  "theorem_1": {
+    "prior_art": [
+      "Shende & Markov (2008, arXiv:0803.2316): CCZ/Toffoli CX >= 6",
+      "Gosset et al. (2013, arXiv:1308.4134): CCZ/Toffoli T >= 7",
+      "Amy et al. (2012, arXiv:1206.0758) & Gheorghiu et al. (2021, arXiv:2101.03142): Toffoli Td = 3",
+      "Song & Klappenecker (2003, arXiv:quant-ph/0312225): RTOF CX >= 3"
+    ],
+    "joint_bounds_statement": "CCZ on exactly three wires with no H gate, and the relative-phase Toffoli on exactly three wires with exactly two H gates and both controls restored: the listed minimum CX per T-depth budget is exact.",
+    "scope": "These two circuit classes only. More H gates, more wires or other end frames are not covered. For CCZ the seven odd parities are forced; for RTOF the four odd parities with the path bit are forced.",
+    "ccz": {
+      "3": {
+        "min_cx": 7,
+        "unsat": "T1_ccz_cx6_td3",
+        "lrat_bytes": 344723,
+        "stored": true
+      },
+      "4": {
+        "min_cx": 6,
+        "unsat": "T1_ccz_cx5_td4",
+        "lrat_bytes": 74811,
+        "stored": true
+      },
+      "5": {
+        "min_cx": 6,
+        "unsat": "T1_ccz_cx5_td5",
+        "lrat_bytes": 75092,
+        "stored": true
+      },
+      "6": {
+        "min_cx": 6,
+        "unsat": "T1_ccz_cx5_td6",
+        "lrat_bytes": 74530,
+        "stored": true
+      },
+      "7": {
+        "min_cx": 6,
+        "unsat": "T1_ccz_cx5_td7",
+        "lrat_bytes": 74530,
+        "stored": true
+      }
+    },
+    "rtof": {
+      "2": {
+        "min_cx": 4,
+        "unsat": "T1_rtof_cx3_td2",
+        "lrat_bytes": 106155,
+        "stored": true
+      },
+      "3": {
+        "min_cx": 4,
+        "unsat": "T1_rtof_cx3_td3",
+        "lrat_bytes": 117234,
+        "stored": true
+      },
+      "4": {
+        "min_cx": 3,
+        "unsat": "T1_rtof_cx2_td4",
+        "lrat_bytes": 25406,
+        "stored": true
+      }
+    },
+    "extra": "CCZ needs T-depth at least 3 at any CX (seven labels of rank 3). RTOF needs T-depth at least 2 (four labels, no cut holds all four)."
+  },
+  "theorem_2": {
+    "statement": "Every exact circuit for the canonical mod5_4 operator on its five wires, with exactly two H gates and at most seven T or Tdg gates, has CX at least 10, and T-depth at most 3 forces CX at least 11. T-depth is at least 3. So (10,7,4) and (11,7,3) are the exact (CX, T-depth) optima of this class.",
+    "prior_art_credit": "Tokens for Progress Clifford+T campaign (artifact art_nc1vny6jjf) publicly achieved mod5_4 (10, 7, 4); Theorem 2 certifies exact optimality of (10, 7, 4) and (11, 7, 3) in the 5-wire, 2-H, <= 7-T class.",
+    "scope": "Two H gates, at most seven T or Tdg gates, five wires (zero ancillas). Circuits with three or more H gates or more T gates are not covered.",
+    "refutations": [
+      {
+        "name": "T2_mod5_4_cx9_td7",
+        "max_cx": 9,
+        "max_td": 7,
+        "vars": 2994,
+        "clauses": 20349,
+        "cnf_sha256": "cd771a90c1e25c208b86a3989a33a36e079dd16980090a6df6814639a03a927e",
+        "cnf_rebuilt_byte_identical": true,
+        "mode": "regenerated LRAT, stream-checked",
+        "cadical_exit": 20,
+        "lrat_sha256": "01ca640576fb9d022253cc034f9194258ef56c9d2f8a431b83d0c2ed7ec0bd68",
+        "lrat_bytes": 707576505,
+        "strict_verdict": "VERIFIED additions=885384 deletions=878359 hints=100378786 hints_after_conflict=0",
+        "strict_exit": 0,
+        "seconds": 43.1,
+        "ok": true
+      },
+      {
+        "name": "T2_mod5_4_cx10_td3",
+        "max_cx": 10,
+        "max_td": 3,
+        "vars": 3209,
+        "clauses": 22376,
+        "cnf_sha256": "d806bb91cbc5e0bb77b580f48925b90a13fd837cd85dd1a425e46a019ad2fcbe",
+        "cnf_rebuilt_byte_identical": true,
+        "mode": "regenerated LRAT, stream-checked",
+        "cadical_exit": 20,
+        "lrat_sha256": "fce4e09f249b6662805ef5a9057d88c305b4271078e8ccc99d5e5ed580adff2a",
+        "lrat_bytes": 1446405224,
+        "strict_verdict": "VERIFIED additions=2330446 deletions=2287969 hints=175307152 hints_after_conflict=0",
+        "strict_exit": 0,
+        "seconds": 112.1,
+        "ok": true
+      }
+    ],
+    "feasible": {
+      "3": 11,
+      "7": 10
+    },
+    "witnesses": [
+      "circuits/mod5_4_cx10_t7_td4.qasm",
+      "circuits/mod5_4_cx11_t7_td3.qasm"
+    ]
+  },
+  "theorem_3": {
+    "statement": "Exact minimum CX of fixed blocks, each with a fixed list of odd parities, fixed or explicitly free end frames, and a budget of T layers.",
+    "scope": "Fixed phase-polynomial sub-blocks only; sub-block bounds are not additive across full circuits because CNOT gates may be shared across block boundaries.",
+    "mod_mult_55": {
+      "shifted_six_parities": {
+        "2": {
+          "min_cx": 10,
+          "unsat": "T3_mm55_shifted6_cx9_td2",
+          "lrat_bytes": 13575556,
+          "stored": false
+        },
+        "3": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_cx7_td3",
+          "lrat_bytes": 1803357,
+          "stored": true
+        },
+        "4": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_cx7_td4",
+          "lrat_bytes": 1505101,
+          "stored": true
+        },
+        "5": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_cx7_td5",
+          "lrat_bytes": 2462436,
+          "stored": true
+        },
+        "6": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_cx7_td6",
+          "lrat_bytes": 1426006,
+          "stored": true
+        }
+      },
+      "shifted_six_plus_one": {
+        "2": {
+          "min_cx": 10,
+          "unsat": "T3_mm55_shifted6_plus_a_cx9_td2",
+          "lrat_bytes": 12199992,
+          "stored": false
+        },
+        "3": {
+          "min_cx": 9,
+          "unsat": "T3_mm55_shifted6_plus_a_cx8_td3",
+          "lrat_bytes": 6607432,
+          "stored": false
+        },
+        "4": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_plus_a_cx7_td4",
+          "lrat_bytes": 1743682,
+          "stored": true
+        },
+        "5": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_plus_a_cx7_td5",
+          "lrat_bytes": 1715884,
+          "stored": true
+        },
+        "6": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_plus_a_cx7_td6",
+          "lrat_bytes": 1695950,
+          "stored": true
+        },
+        "7": {
+          "min_cx": 8,
+          "unsat": "T3_mm55_shifted6_plus_a_cx7_td7",
+          "lrat_bytes": 1765940,
+          "stored": true
+        }
+      },
+      "five_wire_tail": {
+        "2": {
+          "min_cx": 10,
+          "unsat": "M_mm55_tail_cx9_td2",
+          "lrat_bytes": 39888910,
+          "stored": false
+        },
+        "3": {
+          "min_cx": 9,
+          "unsat": "M_mm55_tail_cx8_td3",
+          "lrat_bytes": 19097397,
+          "stored": false
+        }
+      }
+    },
+    "vbe_adder_3": {
+      "forward_MAJ_arm": {
+        "3": {
+          "min_cx": 6,
+          "unsat": "V_vbe_arm_cx5_td3",
+          "lrat_bytes": 4456148,
+          "stored": true
+        },
+        "4": {
+          "min_cx": 5,
+          "unsat": "V_vbe_arm_cx4_td4",
+          "lrat_bytes": 742013,
+          "stored": true
+        }
+      },
+      "reverse_MAJ_arm": {
+        "4": {
+          "min_cx": 5,
+          "unsat": "V_vbe_revarm_cx4_td4",
+          "lrat_bytes": 862690,
+          "stored": true
+        }
+      },
+      "centre_7T": {
+        "7": {
+          "min_cx": 9,
+          "unsat": "V_vbe_center7T_cx8_td7",
+          "lrat_bytes": 190929076,
+          "stored": false
+        }
+      },
+      "centre_8T": {
+        "8": {
+          "min_cx": 8,
+          "unsat": "V_vbe_center8T_cx7_td8",
+          "lrat_bytes": 41729838,
+          "stored": false
+        }
+      }
+    },
+    "phase_blocks": [
+      {
+        "wires": 3,
+        "kind": "closed",
+        "td_budget": 2,
+        "min_cx": 5,
+        "unsat": "A_closed_w3_cx4_td2",
+        "lrat_bytes": 10749,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "closed",
+        "td_budget": 3,
+        "min_cx": 5,
+        "unsat": "A_closed_w3_cx4_td3",
+        "lrat_bytes": 10399,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "closed",
+        "td_budget": 4,
+        "min_cx": 4,
+        "unsat": "A_closed_w3_cx3_td4",
+        "lrat_bytes": 3440,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "shear",
+        "td_budget": 2,
+        "min_cx": 4,
+        "unsat": "A_shear_w3_cx3_td2",
+        "lrat_bytes": 5467,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "shear",
+        "td_budget": 3,
+        "min_cx": 4,
+        "unsat": "A_shear_w3_cx3_td3",
+        "lrat_bytes": 5524,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "shear",
+        "td_budget": 4,
+        "min_cx": 3,
+        "unsat": "A_shear_w3_cx2_td4",
+        "lrat_bytes": 3233,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "exact",
+        "td_budget": 3,
+        "min_cx": 7,
+        "unsat": "A_exact_w3_cx6_td3",
+        "lrat_bytes": 306594,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "exact",
+        "td_budget": 4,
+        "min_cx": 6,
+        "unsat": "A_exact_w3_cx5_td4",
+        "lrat_bytes": 51934,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "exact",
+        "td_budget": 5,
+        "min_cx": 6,
+        "unsat": "A_exact_w3_cx5_td5",
+        "lrat_bytes": 52158,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "exact",
+        "td_budget": 6,
+        "min_cx": 6,
+        "unsat": "A_exact_w3_cx5_td6",
+        "lrat_bytes": 51272,
+        "stored": true
+      },
+      {
+        "wires": 3,
+        "kind": "exact",
+        "td_budget": 7,
+        "min_cx": 6,
+        "unsat": "A_exact_w3_cx5_td7",
+        "lrat_bytes": 51272,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "closed",
+        "td_budget": 2,
+        "min_cx": 5,
+        "unsat": "A_closed_w4_cx4_td2",
+        "lrat_bytes": 20976,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "closed",
+        "td_budget": 3,
+        "min_cx": 5,
+        "unsat": "A_closed_w4_cx4_td3",
+        "lrat_bytes": 16790,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "closed",
+        "td_budget": 4,
+        "min_cx": 4,
+        "unsat": "A_closed_w4_cx3_td4",
+        "lrat_bytes": 5630,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "shear",
+        "td_budget": 2,
+        "min_cx": 4,
+        "unsat": "A_shear_w4_cx3_td2",
+        "lrat_bytes": 6851,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "shear",
+        "td_budget": 3,
+        "min_cx": 4,
+        "unsat": "A_shear_w4_cx3_td3",
+        "lrat_bytes": 6925,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "shear",
+        "td_budget": 4,
+        "min_cx": 3,
+        "unsat": "A_shear_w4_cx2_td4",
+        "lrat_bytes": 5226,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "exact",
+        "td_budget": 3,
+        "min_cx": 7,
+        "unsat": "A_exact_w4_cx6_td3",
+        "lrat_bytes": 739143,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "exact",
+        "td_budget": 4,
+        "min_cx": 6,
+        "unsat": "A_exact_w4_cx5_td4",
+        "lrat_bytes": 115255,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "exact",
+        "td_budget": 5,
+        "min_cx": 6,
+        "unsat": "A_exact_w4_cx5_td5",
+        "lrat_bytes": 115266,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "exact",
+        "td_budget": 6,
+        "min_cx": 6,
+        "unsat": "A_exact_w4_cx5_td6",
+        "lrat_bytes": 115251,
+        "stored": true
+      },
+      {
+        "wires": 4,
+        "kind": "exact",
+        "td_budget": 7,
+        "min_cx": 6,
+        "unsat": "A_exact_w4_cx5_td7",
+        "lrat_bytes": 115251,
+        "stored": true
+      }
+    ]
+  },
+  "theorem_4": {
+    "statement": "Exact algebraic lower bounds across all 16 benchmarks. Unconditional bounds hold for any exact original-width Clifford+T circuit; frozen-signature bounds cover the initial phase-polynomial signature set.",
+    "data_file": "data/theorem4_bounds.json"
+  },
+  "theorem_5": {
+    "statement": "Exhaustive Hadamard-chain T-depth lower bounds (using full symmetric quadratic form Q_full retaining path-variable diagonal (a, a) for a >= n) and LRAT-certified 2D (CX, Td) frontiers for frozen signatures of tof_3 and barenco_tof_3.",
+    "tdepth_floors": {
+      "mod5_4": {
+        "complete": true,
+        "wires": 5,
+        "hadamards": 2,
+        "odd_labels": 7,
+        "nodes": 3,
+        "chains": 1,
+        "availability_patterns": 1,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "3": 1
+        },
+        "td_floor": 3,
+        "signature_circuit_sha256": "be9e0ee138a93b0b5dc9a38822b193a038695bd66da1e8c011cc0ad6e398c336",
+        "achieved": 3,
+        "achieved_by": "mod5_4_cx11_t7_td3.qasm",
+        "tight": true,
+        "signature_sha256": "2e53d046dbd9a29b8b92a9bb549ddc4854ab469c7c63084540a2a36bd3e1edbe",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+        "python_crosscheck": {
+          "nodes": 3,
+          "chains": 1,
+          "patterns": 1,
+          "agrees": true,
+          "seconds": 0.0
+        }
+      },
+      "tof_3": {
+        "complete": true,
+        "wires": 5,
+        "hadamards": 6,
+        "odd_labels": 15,
+        "nodes": 79,
+        "chains": 25,
+        "availability_patterns": 25,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "6": 25
+        },
+        "td_floor": 6,
+        "signature_circuit_sha256": "93478630a889d59f844fb60ddb28860b31e999dd4fc6ae3247b1ba67a8f6090d",
+        "achieved": 6,
+        "achieved_by": "tof_3_cx14_t15_td6.qasm",
+        "tight": true,
+        "signature_sha256": "44f44c39e0864583cf7cff76b63d575fa0b6a548e2764b9fac9bc377d3e40ad2",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+        "python_crosscheck": {
+          "nodes": 79,
+          "chains": 25,
+          "patterns": 25,
+          "agrees": true,
+          "seconds": 0.0
+        }
+      },
+      "barenco_tof_3": {
+        "complete": true,
+        "wires": 5,
+        "hadamards": 8,
+        "odd_labels": 16,
+        "nodes": 279,
+        "chains": 80,
+        "availability_patterns": 20,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "8": 80
+        },
+        "td_floor": 8,
+        "signature_circuit_sha256": "d90e985f99988d4adf83dca8b86a39526d01aa7ad63b6a86942274eb9337351d",
+        "achieved": 8,
+        "achieved_by": "barenco_tof_3_cx17_t16_td8.qasm",
+        "tight": true,
+        "signature_sha256": "1e1460cf2279be054518a711f3e2f356582bc8785e241e4bb1170c0c0c582777",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+        "python_crosscheck": {
+          "nodes": 279,
+          "chains": 80,
+          "patterns": 20,
+          "agrees": true,
+          "seconds": 0.0
+        }
+      },
+      "tof_4": {
+        "complete": true,
+        "wires": 7,
+        "hadamards": 10,
+        "odd_labels": 23,
+        "nodes": 10271,
+        "chains": 3721,
+        "availability_patterns": 2601,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "8": 1089,
+          "9": 1848,
+          "10": 784
+        },
+        "td_floor": 8,
+        "signature_circuit_sha256": "cabc690ca99fbe2e7dd8f108f3251eda1a828981622ae4c5bf63dc42de000caa",
+        "achieved": 8,
+        "achieved_by": "tof_4_cx22_t23_td8.qasm",
+        "tight": true,
+        "signature_sha256": "c5c531036170717166d2fec7458f2c7334ea0b8a3ba1f6f30f658c47d4ad7396",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0"
+      },
+      "barenco_tof_4": {
+        "complete": true,
+        "wires": 7,
+        "hadamards": 14,
+        "odd_labels": 24,
+        "nodes": 6099023,
+        "chains": 1979778,
+        "availability_patterns": 23340,
+        "seconds": 12.0,
+        "floor_histogram": {
+          "12": 1979778
+        },
+        "td_floor": 12,
+        "signature_circuit_sha256": "8bc7a92e2e63109bc4018c5c28bcb5ffa638c11e13c9e128dd4ac235cedf45dc",
+        "achieved": 12,
+        "achieved_by": "barenco_tof_4_cx30_t24_td12.qasm",
+        "tight": true,
+        "signature_sha256": "c411fec3579a209965a519c471b0cf65829a196459c9e6ad7389f8ed505c32aa",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0"
+      },
+      "tof_5": {
+        "complete": true,
+        "wires": 9,
+        "hadamards": 14,
+        "odd_labels": 31,
+        "nodes": 6033103,
+        "chains": 2301289,
+        "availability_patterns": 674041,
+        "seconds": 12.3,
+        "floor_histogram": {
+          "10": 342225,
+          "11": 940680,
+          "12": 796176,
+          "13": 205824,
+          "14": 16384
+        },
+        "td_floor": 10,
+        "signature_circuit_sha256": "f625e3121be94a39bcdd64d443c730aff52876e8aeee62a54836b2be8459c725",
+        "achieved": 10,
+        "achieved_by": "tof_5_cx30_t31_td10.qasm",
+        "tight": true,
+        "signature_sha256": "b917317ad59434daaea8d4efeb15891f12c03692f6ece4e84cdd984d5aa4b258",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0"
+      },
+      "mod_mult_55": {
+        "complete": true,
+        "wires": 9,
+        "hadamards": 6,
+        "odd_labels": 17,
+        "nodes": 79,
+        "chains": 25,
+        "availability_patterns": 25,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "6": 25
+        },
+        "td_floor": 6,
+        "signature_circuit_sha256": "2adc0167a605bf10d321b8ef04c2c897ef8803cdac6bb72ebf3fbe6952a0af55",
+        "achieved": 6,
+        "achieved_by": "mod_mult_55_cx33_t17_td6.qasm",
+        "tight": true,
+        "signature_sha256": "9bffff7997c48db640c01885b3746a661b71fb9617f33a1c55411dc4e32e3c2d",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+        "python_crosscheck": {
+          "nodes": 79,
+          "chains": 25,
+          "patterns": 25,
+          "agrees": true,
+          "seconds": 0.0
+        }
+      },
+      "vbe_adder_3_23T": {
+        "complete": true,
+        "wires": 10,
+        "hadamards": 10,
+        "odd_labels": 23,
+        "nodes": 10271,
+        "chains": 3721,
+        "availability_patterns": 2601,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "7": 1053,
+          "8": 1836,
+          "9": 816,
+          "10": 16
+        },
+        "td_floor": 7,
+        "signature_circuit_sha256": "f7e7826295ca5a6f6f3feaa64ad80fe133b877c95dcc45a86d3570131e76327a",
+        "achieved": 7,
+        "achieved_by": "proofs/signatures/vbe_adder_3_23T.qasm (42 CX, 23 T, Td=7; signature witness)",
+        "tight": true,
+        "signature_sha256": "051846ac18acb5d2bf8082f8243c1ba793e3d3d43a4b0c69754818da5596209b",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0",
+        "python_crosscheck": {
+          "nodes": 10271,
+          "chains": 3721,
+          "patterns": 2601,
+          "agrees": true,
+          "seconds": 3.0
+        }
+      },
+      "vbe_adder_3_24T": {
+        "complete": true,
+        "wires": 10,
+        "hadamards": 10,
+        "odd_labels": 24,
+        "nodes": 10271,
+        "chains": 3721,
+        "availability_patterns": 2601,
+        "seconds": 0.0,
+        "floor_histogram": {
+          "7": 1053,
+          "8": 1836,
+          "9": 816,
+          "10": 16
+        },
+        "td_floor": 7,
+        "signature_circuit_sha256": "5e1484ac4ffe70eca9e5f1b49d9764e5b2f41a669dc28d74e48cf69e508bd845",
+        "achieved": null,
+        "achieved_by": null,
+        "tight": false,
+        "signature_sha256": "f6e2077e6c2dfad4869bfccb881b41fcf990e5ae817be02f6d754200ea16937a",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0"
+      },
+      "gf2^4_mult": {
+        "complete": true,
+        "wires": 12,
+        "hadamards": 8,
+        "odd_labels": 39,
+        "nodes": 292165,
+        "chains": 121581,
+        "availability_patterns": 46477,
+        "seconds": 0.4,
+        "floor_histogram": {
+          "4": 121149,
+          "6": 432
+        },
+        "td_floor": 4,
+        "signature_circuit_sha256": "b2f9bf2ac5fd02ab4775e61ce4e36a828ed2cbf9fae47962837145f4483ed070",
+        "achieved": 4,
+        "achieved_by": "gf2^4_mult (131 CX, 39 T, Td=4 signature witness; also achieved by math0 PR #498 at 138 CX)",
+        "tight": true,
+        "signature_sha256": "d0d5630b7edb4f32f88aba6f6b1d6f1bb4895cb0ea2c7497aa61b8f2d3238629",
+        "flags_cpp_sha256": "bdfa4d4984fa6cf0f0d020fac84e38f7b28d6f0013088158ff7bbfdd1ad3579f",
+        "flags_py_sha256": "30002fea9916d6c5df3b9a639716cdcabd218081762f7584f45c24550dc17fa0"
+      }
+    },
+    "cnot_frontiers_lrat": {
+      "barenco_tof_3_cx12_anytd": {
+        "bench": "barenco_tof_3",
+        "max_cx": 12,
+        "max_td": null,
+        "chains": 80,
+        "all_unsat": true,
+        "lrat_bytes": 3121059709,
+        "additions": 10766049
+      },
+      "barenco_tof_3_cx13_td15": {
+        "bench": "barenco_tof_3",
+        "max_cx": 13,
+        "max_td": 15,
+        "chains": 80,
+        "all_unsat": true,
+        "lrat_bytes": 6945899799,
+        "additions": 18656518
+      },
+      "barenco_tof_3_cx14_td13": {
+        "bench": "barenco_tof_3",
+        "max_cx": 14,
+        "max_td": 13,
+        "chains": 80,
+        "all_unsat": true,
+        "lrat_bytes": 11834220186,
+        "additions": 28838043
+      },
+      "barenco_tof_3_cx15_td11": {
+        "bench": "barenco_tof_3",
+        "max_cx": 15,
+        "max_td": 11,
+        "chains": 80,
+        "all_unsat": true,
+        "lrat_bytes": 22697241571,
+        "additions": 51235855
+      },
+      "barenco_tof_3_cx16_td9": {
+        "bench": "barenco_tof_3",
+        "max_cx": 16,
+        "max_td": 9,
+        "chains": 80,
+        "all_unsat": true,
+        "lrat_bytes": 36897883730,
+        "additions": 78737201
+      },
+      "tof_3_cx11_anytd": {
+        "bench": "tof_3",
+        "max_cx": 11,
+        "max_td": null,
+        "chains": 25,
+        "all_unsat": true,
+        "lrat_bytes": 1111054238,
+        "additions": 3521255
+      },
+      "tof_3_cx12_td9": {
+        "bench": "tof_3",
+        "max_cx": 12,
+        "max_td": 9,
+        "chains": 25,
+        "all_unsat": true,
+        "lrat_bytes": 4171005094,
+        "additions": 9656552
+      },
+      "tof_3_cx13_td7": {
+        "bench": "tof_3",
+        "max_cx": 13,
+        "max_td": 7,
+        "chains": 25,
+        "all_unsat": true,
+        "lrat_bytes": 7199465494,
+        "additions": 16357007
+      }
+    },
+    "any_td_regenerated_receipts_file": "proofs/theorem5_any_td_lrat_receipts.json",
+    "tof_3_exact_frontier": [
+      [
+        12,
+        10
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "barenco_tof_3_exact_frontier": [
+      [
+        13,
+        16
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        17,
+        8
+      ]
+    ]
+  }
+}

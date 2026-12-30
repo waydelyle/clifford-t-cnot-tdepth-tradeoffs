@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="745" viewBox="0 0 1360 745">
+<rect width="1360" height="745" fill="#FFFFFF"/>
+<text x="36" y="38" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Machine-Checked LRAT Exact 2D Frontiers &amp; Theorem 5 T-Depth Floors</text>
+<text x="36" y="60" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">530 LRAT UNSAT proofs (485 stream-checked + 45 stored-file checked, 96.49 GB; 105 any-Td proofs Clause-1-free) + Q_full flag enumeration</text>
+<rect x="85.0" y="108.0" width="520.0" height="146.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="85.0" y="97.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">A1. mod5_4 (2-H, &lt;=7T exact, 2.15 GB LRAT; TfP achieved (10,7,4))</text>
+<line x1="85.0" y1="108.0" x2="85.0" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="85.0" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8</text>
+<line x1="159.3" y1="108.0" x2="159.3" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="159.3" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">9</text>
+<line x1="233.6" y1="108.0" x2="233.6" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="233.6" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">10</text>
+<line x1="307.9" y1="108.0" x2="307.9" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="307.9" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">11</text>
+<line x1="382.1" y1="108.0" x2="382.1" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="382.1" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="456.4" y1="108.0" x2="456.4" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="456.4" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">13</text>
+<line x1="530.7" y1="108.0" x2="530.7" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="530.7" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">14</text>
+<line x1="605.0" y1="108.0" x2="605.0" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="605.0" y="272.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">15</text>
+<line x1="85.0" y1="254.0" x2="605.0" y2="254.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="258.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2</text>
+<line x1="85.0" y1="217.5" x2="605.0" y2="217.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="221.5" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3</text>
+<line x1="85.0" y1="181.0" x2="605.0" y2="181.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="185.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<line x1="85.0" y1="144.5" x2="605.0" y2="144.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="148.5" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">5</text>
+<line x1="85.0" y1="108.0" x2="605.0" y2="108.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="112.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<line x1="85.0" y1="254.0" x2="605.0" y2="254.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="85.0" y1="108.0" x2="85.0" y2="254.0" stroke="#64748B" stroke-width="1.4"/>
+<text x="43.0" y="181.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" transform="rotate(-90 43.0 181.0)">DAG T-Depth</text>
+<rect x="85.0" y="108.0" width="148.6" height="146.0" fill="#FEE2E2" opacity="0.82"/>
+<rect x="233.6" y="181.0" width="74.3" height="73.0" fill="#FEE2E2" opacity="0.82"/>
+<rect x="307.9" y="217.5" width="297.1" height="36.5" fill="#FEE2E2" opacity="0.82"/>
+<polyline points="233.6,108.0 233.6,181.0 307.9,181.0 307.9,217.5 605.0,217.5" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,3"/>
+<polyline points="233.6,181.0 307.9,217.5" fill="none" stroke="#0B5ED7" stroke-width="2.4"/>
+<circle cx="233.6" cy="181.0" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="307.9" cy="217.5" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="456.4,211.7 462.2,217.5 456.4,223.3 450.6,217.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="449.4" y="208.5" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#EA580C">PR #498 (13,3)</text>
+<text x="147.4" y="221.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">LRAT UNSAT</text>
+<rect x="85.0" y="318.0" width="520.0" height="146.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="85.0" y="307.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">A2. tof_3 (frozen 15T sig, 25 chains, 12.48 GB LRAT, Clause-1-free)</text>
+<line x1="85.0" y1="318.0" x2="85.0" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="85.0" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">10</text>
+<line x1="179.5" y1="318.0" x2="179.5" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="179.5" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="274.1" y1="318.0" x2="274.1" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="274.1" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">14</text>
+<line x1="368.6" y1="318.0" x2="368.6" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="368.6" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">16</text>
+<line x1="463.2" y1="318.0" x2="463.2" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="463.2" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">18</text>
+<line x1="557.7" y1="318.0" x2="557.7" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="557.7" y="482.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">20</text>
+<line x1="85.0" y1="464.0" x2="605.0" y2="464.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="468.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<line x1="85.0" y1="431.6" x2="605.0" y2="431.6" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="435.6" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<line x1="85.0" y1="399.1" x2="605.0" y2="399.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="403.1" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8</text>
+<line x1="85.0" y1="366.7" x2="605.0" y2="366.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="370.7" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">10</text>
+<line x1="85.0" y1="334.2" x2="605.0" y2="334.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="338.2" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="85.0" y1="464.0" x2="605.0" y2="464.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="85.0" y1="318.0" x2="85.0" y2="464.0" stroke="#64748B" stroke-width="1.4"/>
+<text x="43.0" y="391.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" transform="rotate(-90 43.0 391.0)">DAG T-Depth</text>
+<rect x="85.0" y="318.0" width="94.5" height="146.0" fill="#FEE2E2" opacity="0.82"/>
+<rect x="179.5" y="366.7" width="47.3" height="97.3" fill="#FEE2E2" opacity="0.82"/>
+<rect x="226.8" y="399.1" width="47.3" height="64.9" fill="#FEE2E2" opacity="0.82"/>
+<rect x="274.1" y="431.6" width="330.9" height="32.4" fill="#FEE2E2" opacity="0.82"/>
+<polyline points="179.5,318.0 179.5,366.7 226.8,366.7 226.8,399.1 274.1,399.1 274.1,431.6 605.0,431.6" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,3"/>
+<polyline points="179.5,366.7 226.8,399.1 274.1,431.6" fill="none" stroke="#0B5ED7" stroke-width="2.4"/>
+<circle cx="179.5" cy="366.7" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="226.8" cy="399.1" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="274.1" cy="431.6" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="552.5" y="426.4" width="10.4" height="10.4" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="550.7" y="422.6" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#DC2626">PR #462 (20,6)</text>
+<text x="147.4" y="431.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">LRAT UNSAT</text>
+<rect x="85.0" y="528.0" width="520.0" height="146.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="85.0" y="517.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">A3. barenco_tof_3 (frozen 16T sig, 80 chains, 81.50 GB LRAT, Clause-1-free)</text>
+<line x1="122.1" y1="528.0" x2="122.1" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="122.1" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="196.4" y1="528.0" x2="196.4" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="196.4" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">14</text>
+<line x1="270.7" y1="528.0" x2="270.7" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="270.7" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">16</text>
+<line x1="345.0" y1="528.0" x2="345.0" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="345.0" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">18</text>
+<line x1="419.3" y1="528.0" x2="419.3" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="419.3" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">20</text>
+<line x1="493.6" y1="528.0" x2="493.6" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="493.6" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">22</text>
+<line x1="567.9" y1="528.0" x2="567.9" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="567.9" y="692.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">24</text>
+<line x1="85.0" y1="674.0" x2="605.0" y2="674.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="678.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<line x1="85.0" y1="649.7" x2="605.0" y2="649.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="653.7" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8</text>
+<line x1="85.0" y1="625.3" x2="605.0" y2="625.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="629.3" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">10</text>
+<line x1="85.0" y1="601.0" x2="605.0" y2="601.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="605.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="85.0" y1="576.7" x2="605.0" y2="576.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="580.7" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">14</text>
+<line x1="85.0" y1="552.3" x2="605.0" y2="552.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="556.3" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">16</text>
+<line x1="85.0" y1="528.0" x2="605.0" y2="528.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="77.0" y="532.0" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">18</text>
+<line x1="85.0" y1="674.0" x2="605.0" y2="674.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="85.0" y1="528.0" x2="85.0" y2="674.0" stroke="#64748B" stroke-width="1.4"/>
+<text x="345.0" y="712.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">CNOT Count (CX)</text>
+<text x="43.0" y="601.0" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" transform="rotate(-90 43.0 601.0)">DAG T-Depth</text>
+<rect x="85.0" y="528.0" width="74.3" height="146.0" fill="#FEE2E2" opacity="0.82"/>
+<rect x="159.3" y="552.3" width="37.1" height="121.7" fill="#FEE2E2" opacity="0.82"/>
+<rect x="196.4" y="576.7" width="37.1" height="97.3" fill="#FEE2E2" opacity="0.82"/>
+<rect x="233.6" y="601.0" width="37.1" height="73.0" fill="#FEE2E2" opacity="0.82"/>
+<rect x="270.7" y="625.3" width="37.1" height="48.7" fill="#FEE2E2" opacity="0.82"/>
+<rect x="307.9" y="649.7" width="297.1" height="24.3" fill="#FEE2E2" opacity="0.82"/>
+<polyline points="159.3,528.0 159.3,552.3 196.4,552.3 196.4,576.7 233.6,576.7 233.6,601.0 270.7,601.0 270.7,625.3 307.9,625.3 307.9,649.7 605.0,649.7" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,3"/>
+<polyline points="159.3,552.3 196.4,576.7 233.6,601.0 270.7,625.3 307.9,649.7" fill="none" stroke="#0B5ED7" stroke-width="2.4"/>
+<circle cx="159.3" cy="552.3" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="196.4" cy="576.7" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="233.6" cy="601.0" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="270.7" cy="625.3" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="307.9" cy="649.7" r="5.2" fill="#0B5ED7" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="562.7" y="644.5" width="10.4" height="10.4" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="560.9" y="640.7" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#DC2626">PR #462 (24,8)</text>
+<text x="147.4" y="641.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">LRAT UNSAT</text>
+<text x="665" y="102" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">B. Theorem 5 (Q_full): 9 Tight Frozen-Signature T-Depth Floors</text>
+<line x1="820.0" y1="116" x2="820.0" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="820.0" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0</text>
+<line x1="866.8" y1="116" x2="866.8" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="866.8" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2</text>
+<line x1="913.7" y1="116" x2="913.7" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="913.7" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">4</text>
+<line x1="960.5" y1="116" x2="960.5" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="960.5" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">6</text>
+<line x1="1007.3" y1="116" x2="1007.3" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1007.3" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8</text>
+<line x1="1054.1" y1="116" x2="1054.1" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1054.1" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">10</text>
+<line x1="1101.0" y1="116" x2="1101.0" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1101.0" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">12</text>
+<line x1="1147.8" y1="116" x2="1147.8" y2="610" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1147.8" y="628" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">14</text>
+<text x="1040.0" y="650" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Exact Frozen-Signature DAG T-Depth (Floor == Witness, 0 Gap)</text>
+<text x="810" y="150" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">mod5_4 (7T, 2H)</text>
+<rect x="820.0" y="133" width="70.2" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="890.2" y1="130" x2="890.2" y2="162" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="899.2" y="150" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=3 (1 chain)</text>
+<text x="810" y="204" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">gf2^4_mult (39T, 8H)*</text>
+<rect x="820.0" y="187" width="93.7" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="913.7" y1="184" x2="913.7" y2="216" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="922.7" y="204" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=4 (121,581 ch; ceil(39/12)=4)</text>
+<text x="810" y="258" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">mod_mult_55 (17T, 6H)</text>
+<rect x="820.0" y="241" width="140.5" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="960.5" y1="238" x2="960.5" y2="270" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="969.5" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=6 (25 chains)</text>
+<text x="810" y="312" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">tof_3 (15T, 6H)</text>
+<rect x="820.0" y="295" width="140.5" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="960.5" y1="292" x2="960.5" y2="324" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="969.5" y="312" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=6 (25 chains)</text>
+<text x="810" y="366" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">vbe_adder_3 (23T, 10H)</text>
+<rect x="820.0" y="349" width="163.9" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="983.9" y1="346" x2="983.9" y2="378" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="992.9" y="366" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=7 (3,721 chains)</text>
+<text x="810" y="420" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">barenco_tof_3 (16T, 8H)</text>
+<rect x="820.0" y="403" width="187.3" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="1007.3" y1="400" x2="1007.3" y2="432" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="1016.3" y="420" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=8 (80 chains)</text>
+<text x="810" y="474" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">tof_4 (23T, 10H)</text>
+<rect x="820.0" y="457" width="187.3" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="1007.3" y1="454" x2="1007.3" y2="486" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="1016.3" y="474" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=8 (3,721 chains)</text>
+<text x="810" y="528" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">tof_5 (31T, 14H)</text>
+<rect x="820.0" y="511" width="234.1" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="1054.1" y1="508" x2="1054.1" y2="540" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="1063.1" y="528" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=10 (2.30M chains)</text>
+<text x="810" y="582" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#0F172A">barenco_tof_4 (24T, 14H)</text>
+<rect x="820.0" y="565" width="281.0" height="26" rx="4" fill="#0D9488" opacity="0.9"/>
+<line x1="1101.0" y1="562" x2="1101.0" y2="594" stroke="#B91C1C" stroke-width="2.6"/>
+<text x="1110.0" y="582" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0F172A">Td=12 (1.98M chains)</text>
+<text x="665" y="676" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.2" fill="#475569">*gf2^4_mult Td=4 also follows directly from ceil(39/12)=4; witness pruned from trade-off suite (PR #498 achieves Td=4 at 138 CX).</text>
+</svg>

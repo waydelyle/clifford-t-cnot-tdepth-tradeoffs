@@ -1,0 +1,18 @@
+{
+ "name": "V_vbe_arm_cx5_td3",
+ "max_cx": 5,
+ "max_td": 3,
+ "vars": 1338,
+ "clauses": 7855,
+ "cnf_sha256": "8859df95ff1cff1e3420fcf4627bcbd079e56803a03b91c55ac768020f97a48d",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "7cc671ab14b658c6e20506395696780890db98a9d8ab1ce0a89049227dbcc287",
+ "lrat_bytes": 4456148,
+ "strict_verdict": "VERIFIED additions=13302 deletions=15607 hints=699168 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 0.2,
+ "ok": true
+}

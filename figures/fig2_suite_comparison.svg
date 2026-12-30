@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760">
+<rect width="1360" height="760" fill="#FFFFFF"/>
+<text x="36" y="38" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">16-Benchmark Comparison vs Best Public (T, Td) Comparators and qopt Unitary</text>
+<text x="36" y="60" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Honest recomputed CNOT cuts vs math0 PR #498 (where present) or PR #462 (left) and 16/16 T-depth cuts vs qopt unitary (right)</text>
+<text x="160" y="102" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">A. CNOT Cut vs Best Public Comparator (PR #498 / PR #462)</text>
+<line x1="160.0" y1="114" x2="160.0" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="160.0" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-0%</text>
+<line x1="241.4" y1="114" x2="241.4" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="241.4" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-15%</text>
+<line x1="322.8" y1="114" x2="322.8" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="322.8" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-30%</text>
+<line x1="404.2" y1="114" x2="404.2" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="404.2" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-45%</text>
+<line x1="485.6" y1="114" x2="485.6" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="485.6" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-60%</text>
+<text x="382.5" y="736" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">CNOT Reduction at &lt;= T and &lt;= Td (Solid = Direct Win, Gray = Trade-Off)</text>
+<text x="790" y="102" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">B. DAG T-Depth Cut vs qopt Unitary (16/16 Strict Sweep)</text>
+<line x1="790.0" y1="114" x2="790.0" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="790.0" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-0%</text>
+<line x1="865.9" y1="114" x2="865.9" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="865.9" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-15%</text>
+<line x1="941.7" y1="114" x2="941.7" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="941.7" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-30%</text>
+<line x1="1017.6" y1="114" x2="1017.6" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1017.6" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-45%</text>
+<line x1="1093.4" y1="114" x2="1093.4" y2="698" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1093.4" y="716" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">-60%</text>
+<text x="1012.5" y="736" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">DAG T-Depth Reduction vs qopt at &lt;= CX and &lt;= T (%)</text>
+<text x="148" y="140" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">mod5_4</text>
+<rect x="160.0" y="127" width="83.5" height="18" rx="3" fill="#EA580C"/>
+<text x="249.5" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-15.4% vs #498 (13-&gt;11 CX)</text>
+<rect x="790.0" y="127" width="101.1" height="18" rx="3" fill="#0D9488"/>
+<text x="897.1" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-20.0% Td (5-&gt;4)</text>
+<text x="148" y="176" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">tof_3</text>
+<rect x="160.0" y="163" width="162.8" height="18" rx="3" fill="#0B5ED7"/>
+<text x="328.8" y="176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-30.0% vs #462 (20-&gt;14 CX)</text>
+<rect x="790.0" y="163" width="84.3" height="18" rx="3" fill="#0D9488"/>
+<text x="880.3" y="176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-16.7% Td (12-&gt;10)</text>
+<text x="148" y="212" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">barenco_tof_3</text>
+<rect x="160.0" y="199" width="158.3" height="18" rx="3" fill="#0B5ED7"/>
+<text x="324.3" y="212" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-29.2% vs #462 (24-&gt;17 CX)</text>
+<rect x="790.0" y="199" width="63.2" height="18" rx="3" fill="#0D9488"/>
+<text x="859.2" y="212" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-12.5% Td (16-&gt;14)</text>
+<text x="148" y="248" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">tof_4</text>
+<rect x="160.0" y="235" width="211.0" height="18" rx="3" fill="#0B5ED7"/>
+<text x="377.0" y="248" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-38.9% vs #462 (36-&gt;22 CX)</text>
+<rect x="790.0" y="235" width="112.4" height="18" rx="3" fill="#0D9488"/>
+<text x="908.4" y="248" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-22.2% Td (18-&gt;14)</text>
+<text x="148" y="284" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">barenco_tof_4</text>
+<rect x="160.0" y="271" width="188.8" height="18" rx="3" fill="#0B5ED7"/>
+<text x="354.8" y="284" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-34.8% vs #462 (46-&gt;30 CX)</text>
+<rect x="790.0" y="271" width="84.3" height="18" rx="3" fill="#0D9488"/>
+<text x="880.3" y="284" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-16.7% Td (24-&gt;20)</text>
+<text x="148" y="320" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">mod_mult_55</text>
+<rect x="160.0" y="307" width="105.9" height="18" rx="3" fill="#EA580C"/>
+<text x="271.9" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-19.5% vs #498 (41-&gt;33 CX)</text>
+<rect x="790.0" y="307" width="346.0" height="18" rx="3" fill="#0D9488"/>
+<text x="1142.0" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-68.4% Td (19-&gt;6, -6 CX, -18 T)</text>
+<text x="148" y="356" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">tof_5</text>
+<rect x="160.0" y="343" width="252.0" height="18" rx="3" fill="#0B5ED7"/>
+<text x="418.0" y="356" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-46.4% vs #462 (56-&gt;30 CX)</text>
+<rect x="790.0" y="343" width="126.4" height="18" rx="3" fill="#0D9488"/>
+<text x="922.4" y="356" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-25.0% Td (24-&gt;18)</text>
+<text x="148" y="392" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">barenco_tof_5</text>
+<rect x="160.0" y="379" width="207.5" height="18" rx="3" fill="#0B5ED7"/>
+<text x="373.5" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-38.2% vs #462 (68-&gt;42 CX)</text>
+<rect x="790.0" y="379" width="63.2" height="18" rx="3" fill="#0D9488"/>
+<text x="859.2" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-12.5% Td (32-&gt;28)</text>
+<text x="148" y="428" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">vbe_adder_3</text>
+<rect x="160.0" y="415" width="83.5" height="18" rx="3" fill="#EA580C"/>
+<text x="249.5" y="428" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-15.4% vs #498 (39-&gt;33 CX, Td 10-&gt;9)</text>
+<rect x="790.0" y="415" width="33.7" height="18" rx="3" fill="#0D9488"/>
+<text x="829.7" y="428" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-6.7% Td (15-&gt;14)</text>
+<text x="148" y="464" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">mod_red_21</text>
+<rect x="160.0" y="451" width="229.2" height="18" rx="3" fill="#EA580C"/>
+<text x="395.2" y="464" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-42.2% vs #498 (116-&gt;67 CX, 66T vs 70T)</text>
+<rect x="790.0" y="451" width="112.4" height="18" rx="3" fill="#0D9488"/>
+<text x="908.4" y="464" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-22.2% Td (45-&gt;35, -7 T)</text>
+<text x="148" y="500" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">gf2^4_mult</text>
+<rect x="160.0" y="487" width="232.0" height="18" rx="3" fill="#CBD5E1" stroke="#475569" stroke-dasharray="3,2"/>
+<text x="398.0" y="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.6" fill="#475569">low-CX (79,63T,Td=20) vs #498 (138,39T,Td=4)</text>
+<rect x="790.0" y="487" width="252.8" height="18" rx="3" fill="#0D9488"/>
+<text x="1048.8" y="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-50.0% Td (28-&gt;14, -5 CX, -5 T)</text>
+<text x="148" y="536" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">rc_adder_6</text>
+<rect x="160.0" y="523" width="89.2" height="18" rx="3" fill="#CBD5E1" stroke="#475569" stroke-dasharray="3,2"/>
+<text x="255.2" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.6" fill="#475569">low-CX (61,47T,Td=26) vs #498 (73,47T,Td=15)</text>
+<rect x="790.0" y="523" width="240.8" height="18" rx="3" fill="#0D9488"/>
+<text x="1036.8" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-47.6% Td (42-&gt;22, -2 CX)</text>
+<text x="148" y="572" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">csla_mux_3</text>
+<rect x="160.0" y="559" width="369.0" height="18" rx="3" fill="#CBD5E1" stroke="#475569" stroke-dasharray="3,2"/>
+<text x="535.0" y="572" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.6" fill="#475569">low-CX (64,48T,Td=15) vs #462 (374,39T,Td=9)</text>
+<rect x="790.0" y="559" width="234.8" height="18" rx="3" fill="#0D9488"/>
+<text x="1030.8" y="572" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-46.4% Td (28-&gt;15, -16 T)</text>
+<text x="148" y="608" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">gf2^5_mult</text>
+<rect x="160.0" y="595" width="280.2" height="18" rx="3" fill="#CBD5E1" stroke="#475569" stroke-dasharray="3,2"/>
+<text x="446.2" y="608" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.6" fill="#475569">low-CX (118,91T,Td=36) vs #498 (244,59T,Td=4)</text>
+<rect x="790.0" y="595" width="294.0" height="18" rx="3" fill="#0D9488"/>
+<text x="1090.0" y="608" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-58.1% Td (43-&gt;18, -10 CX, -24 T)</text>
+<text x="148" y="644" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">tof_10</text>
+<rect x="160.0" y="631" width="263.4" height="18" rx="3" fill="#0B5ED7"/>
+<text x="429.4" y="644" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-48.5% vs #462 (136-&gt;70 CX)</text>
+<rect x="790.0" y="631" width="149.8" height="18" rx="3" fill="#0D9488"/>
+<text x="945.8" y="644" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-29.6% Td (54-&gt;38)</text>
+<text x="148" y="680" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">barenco_tof_10</text>
+<rect x="160.0" y="667" width="231.7" height="18" rx="3" fill="#0B5ED7"/>
+<text x="397.7" y="680" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-42.7% vs #462 (178-&gt;102 CX)</text>
+<rect x="790.0" y="667" width="28.1" height="18" rx="3" fill="#0D9488"/>
+<text x="824.1" y="680" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.0" fill="#0F172A">-5.6% Td (72-&gt;68)</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+ "name": "T2_mod5_4_cx10_td3",
+ "max_cx": 10,
+ "max_td": 3,
+ "vars": 3209,
+ "clauses": 22376,
+ "cnf_sha256": "d806bb91cbc5e0bb77b580f48925b90a13fd837cd85dd1a425e46a019ad2fcbe",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "regenerated LRAT, stream-checked",
+ "cadical_exit": 20,
+ "lrat_sha256": "fce4e09f249b6662805ef5a9057d88c305b4271078e8ccc99d5e5ed580adff2a",
+ "lrat_bytes": 1446405224,
+ "strict_verdict": "VERIFIED additions=2330446 deletions=2287969 hints=175307152 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 112.1,
+ "ok": true
+}

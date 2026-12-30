@@ -1,0 +1,18 @@
+{
+ "name": "V_vbe_revarm_cx4_td4",
+ "max_cx": 4,
+ "max_td": 4,
+ "vars": 1158,
+ "clauses": 6664,
+ "cnf_sha256": "82bbe1e3152fb7c51c267fd9f247b3c495b585332efcc1cfe417ea48e9f30307",
+ "cnf_rebuilt_byte_identical": true,
+ "cnf_matches_original_receipt": true,
+ "mode": "stored LRAT",
+ "lrat_sha256": "6cd6cd5b40e53a9f1297dd327511ef3b6cdd6965e10a2ca86c8d15c709eaf64c",
+ "lrat_bytes": 862690,
+ "strict_verdict": "VERIFIED additions=4005 deletions=6841 hints=133151 hints_after_conflict=0",
+ "strict_exit": 0,
+ "lrat_matches_original_receipt": true,
+ "seconds": 0.0,
+ "ok": true
+}
