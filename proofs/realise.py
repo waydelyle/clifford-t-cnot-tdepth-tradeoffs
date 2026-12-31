@@ -1,12 +1,17 @@
 """Turn a chain V_0..V_h plus a layer assignment into an exact circuit of that T-depth (CX not optimised). Used to seed the annealer."""
-import sys, lns; from flags import *; from lns import finish, pay, closeup, f2solve
+import sys
+sys.dont_write_bytecode = True
+import lns; from flags import *; from lns import finish, pay, closeup, f2solve
 import random
 FAST = [25, 3, 60]
 def synth(M, X, rng, tries=12):
     """CNOT word taking row matrix M to X (same row space): greedy on the weight of A and A^-T, Gaussian elimination as fallback, best of several."""
     n = len(M); A0 = []
     for x in X:
-        m = f2solve(M, x); assert m is not None; A0.append(m)
+        m = f2solve(M, x)
+        if m is None:
+            raise RuntimeError("Target row not in row space of M")
+        A0.append(m)
     best = None
     for tr in range(tries):
         A = A0[:]; ops = []; I = inv2(A, n); wt = lambda: sum(a.bit_count() for a in A) + sum(b.bit_count() for b in I)
@@ -49,7 +54,9 @@ def realise(s, ch, segs, L, rng):
         for sg, lay in zip(segs, L):
             if sg == i: go(lay)
         if i == h: break
-        B = ch[i + 1]; W = [v for v in span([a for a in inter(V, B)])]; assert len(W) == n - 1
+        B = ch[i + 1]; W = [v for v in span([a for a in inter(V, B)])]
+        if len(W) != n - 1:
+            raise RuntimeError(f"Expected intersection dimension {n - 1}, got {len(W)}")
         out = [j for j in range(n) if reduce(W, M[j])]; j = rng.choice(out)
         for r in out:
             if r != j: M[r] ^= M[j]; w.append(("cx", j, r))

@@ -1,5 +1,7 @@
 """sa.py archive DT secs seed [T0 T1 cycle LT] [--from key-prefixes]: anneal from archive words of one signature, finish, verify, store."""
-import sys, lns, shutil; from lns import *
+import sys
+sys.dont_write_bytecode = True
+import lns, shutil; from lns import *
 def prep(files, path):
     """all words must share one signature; words are translated by matching H events through the file's own columns, so only same-signature files are kept."""
     base = None; words = []
@@ -12,7 +14,7 @@ def prep(files, path):
 def harvest(ar, s, pre, tag, secs=.4):
     b = ar.split("@")[0]; A = O / "work" / f"arch_{ar}"; got = []
     for q in sorted(O.glob(f"work/{pre}_*.w"), key=lambda q: q.stat().st_mtime):
-        L = [tuple(map(int, l.split())) for l in q.read_text().splitlines()]; w = [("cx", a, b_) if t == 0 else ("h", a, b_) for t, a, b_, _ in L[1:]]; gz = {b_: g for t, a, b_, g in L[1:] if t}; q.unlink()
+        L = [tuple(map(int, l.split())) for l in q.read_text(encoding="utf-8").split("\n") if l]; w = [("cx", a, b_) if t == 0 else ("h", a, b_) for t, a, b_, _ in L[1:]]; gz = {b_: g for t, a, b_, g in L[1:] if t}; q.unlink()
         have = [(int(p.name[:3]), int(p.name[4:7])) for p in A.glob("*.qasm")]
         if any(c <= L[0][0] and d <= L[0][1] for c, d in have): continue
         f = finish(s, w, gz)

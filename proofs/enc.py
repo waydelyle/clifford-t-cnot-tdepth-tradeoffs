@@ -4,7 +4,9 @@ Rows of an F2 matrix are the linear functional carried by each wire.  A model ha
 Steps: each step is a CNOT, an H event, or a no-op (so the bound is '<= K CNOTs').
 T-layer flags L[t] (at most D of them) mark times at which T gates may act; every odd parity must
 equal some wire row at a flagged time.  All other phase conditions are dropped, so UNSAT is a valid lower bound."""
-import itertools, subprocess, sys, time, hashlib, json, os
+import sys
+sys.dont_write_bytecode = True
+import itertools, subprocess, time, hashlib, json, os
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 class CNF:
@@ -146,5 +148,5 @@ def solve(F, name, proof=True, limit=None, comments=()):
     cmd = ["nice", "-n", "15", "/opt/homebrew/bin/cadical", "-q"] + (["-t", str(limit)] if limit else []) + (["--lrat", "--no-binary"] if proof else []) + [str(cnf)] + ([str(prf)] if proof else [])
     t = time.time(); r = subprocess.run(cmd, capture_output=True, text=True); dt = time.time() - t
     st = {10: "SAT", 20: "UNSAT"}.get(r.returncode, "UNKNOWN")
-    model = [int(x) for l in r.stdout.splitlines() if l.startswith("v") for x in l.split()[1:]]
+    model = [int(x) for l in r.stdout.split("\n") if l.startswith("v") for x in l.split()[1:]]
     return st, model, dt, cnf, prf

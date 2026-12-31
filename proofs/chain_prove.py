@@ -3,7 +3,9 @@ one instance per Hadamard chain (using Clause-1-free full.py and Q_full-patched 
 Statement when every chain of the complete enumeration is UNSAT: no circuit of the signature has
 CX <= K and T-depth <= D (D = 0: any depth).
 Each receipt line holds the CNF hash, LRAT hash and size, cadical exit code and strict checker verdict."""
-import hashlib, json, os, shutil, subprocess, sys, tempfile, time
+import sys
+sys.dont_write_bytecode = True
+import hashlib, json, os, shutil, subprocess, tempfile, time
 from pathlib import Path
 
 H = Path(__file__).resolve().parent
@@ -21,7 +23,7 @@ if __name__ == "__main__":
     out = H / "chain_receipts"
     out.mkdir(exist_ok=True)
     f = out / f"{b}_cx{K}_{'td%d' % D if D else 'anytd'}_{sh}of{ns}.jsonl"
-    done = {json.loads(l)["chain"] for l in f.read_text().splitlines()} if f.exists() else set()
+    done = {json.loads(l)["chain"] for l in f.read_text(encoding="utf-8").split("\n") if l} if f.exists() else set()
     with tempfile.TemporaryDirectory(prefix="ct_lrat_") as td:
         work = Path(td)
         chk = replay.ensure_checker(work)

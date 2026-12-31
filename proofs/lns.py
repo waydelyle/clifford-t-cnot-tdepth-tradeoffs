@@ -2,7 +2,9 @@
 its gate operands (rows behind the window stay symbolic).  Constraints: final rows, every odd label on a flagged cut, at most D flagged cuts,
 exact alternating residue (S on any produced row), H events keep their path variable with a free linear offset.  A model is an exact circuit
 up to Z/S bookkeeping, which finish() solves over F2.  Only the frozen verifier decides."""
-import random, subprocess, sys, time, os
+import sys
+sys.dont_write_bytecode = True
+import random, subprocess, time, os
 from sig import *
 from collections import defaultdict
 TR = 1
@@ -148,7 +150,7 @@ def run(F, tag, lim, seed=0, proof=None, keep=False):
     with open(p, "w") as f: f.write(f"p cnf {F.nv} {len(F.cl)}\n" + "".join(" ".join(map(str, c)) + " 0\n" for c in F.cl))
     r = subprocess.run(["nice", "-n", "15", "/opt/homebrew/bin/cadical", "-q", "-t", str(int(lim)), f"--seed={seed}", "--phase=%d" % (seed & 1), str(p)], capture_output=True, text=True)
     if not keep: p.unlink()
-    return {10: "SAT", 20: "UNSAT"}.get(r.returncode, "UNK"), set(int(x) for l in r.stdout.splitlines() if l.startswith("v") for x in l.split()[1:] if int(x) > 0)
+    return {10: "SAT", 20: "UNSAT"}.get(r.returncode, "UNK"), set(int(x) for l in r.stdout.split("\n") if l.startswith("v") for x in l.split()[1:] if int(x) > 0)
 def read(F, m):
     """model -> (word, gauges, cut flags as set of positions)"""
     q = F.meta; w = []; it = iter(q["opsv"]); val = lambda x: (abs(x) in m) == (x > 0)
@@ -202,7 +204,8 @@ def finish(s, w, gauge, flag=None, order=None):
     m = f2solve(V, sum(1 << i for i in range(N) if R[1 << i] % 8))
     for i, l in enumerate(V):
         if m >> i & 1: ph[l] += 4; zadd(R, l, -4)
-    assert not any(R.values())
+    if any(R.values()):
+        raise RuntimeError("Nonzero phase residue after F2 completion")
     return dict(ph={l: c % 8 for l, c in ph.items() if c % 8}, vis=dict(vis))
 def pay(s, w, fin, flags=None, secs=0.5, rng=random):
     """choose T sites to minimise DAG T-depth (flags give a start), return gate list."""

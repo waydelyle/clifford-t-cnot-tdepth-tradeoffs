@@ -25,10 +25,23 @@ FIXED WITNESS SIGNATURE (freeze the sum-over-paths variables, one per H, of a na
   F6 CNOT, rank_F2(M - I) summed over the H-free sections. Fixed section operators, in the witness gate order.
   F7 T-depth, ceil(T / n) at the witness T-count (this one needs only the T-count, not the signature).
 """
-import argparse, hashlib, json, re, sys
+import sys
+sys.dont_write_bytecode = True
+import argparse, hashlib, json, re
 from pathlib import Path
 from fractions import Fraction
 LAB = Path(__file__).resolve().parent.parent
+_VERIF_DIR = str(LAB / "verification")
+if _VERIF_DIR not in sys.path:
+    sys.path.insert(0, _VERIF_DIR)
+from release_guard import parse_strict_json, read_regular_file_bytes
+
+THEOREM4_SCOPES_DOC = (
+    "Theorem 4: exact algebraic lower bounds for the 16 canonical Feynman/Nam benchmarks. "
+    "Two scopes: UNCONDITIONAL (U1-U4: connectivity, wire Schmidt, stabilizer nullity, T-depth) "
+    "and FIXED WITNESS SIGNATURE (F1-F7: isotropy, selector, Edmonds, causal windows, label exposure, "
+    "section rank, witness T-count)."
+)
 BENCH = ["mod5_4", "tof_3", "barenco_tof_3", "tof_4", "barenco_tof_4", "mod_mult_55", "tof_5", "barenco_tof_5", "vbe_adder_3", "mod_red_21", "gf2^4_mult", "rc_adder_6", "csla_mux_3", "gf2^5_mult", "tof_10", "barenco_tof_10"]
 pc = int.bit_count
 
@@ -54,28 +67,45 @@ def bits(v):
         l = v & -v; yield l.bit_length() - 1; v ^= l
 
 # ---------- parsing ----------
+_RE_TD_NAME = re.compile(r"\A.+_td([0-9]+)\.qasm\Z")
+_RE_WIRE_ARG = re.compile(r"\A[A-Za-z_][A-Za-z0-9_]*\[([0-9]+)\]\Z")
+
+
 def read_qc(p):
     v, g, on = None, [], False
-    for l in p.read_text(encoding="ascii").splitlines():
+    for l in p.read_text(encoding="ascii").split("\n"):
         t = l.split("#")[0].split()
         if not t: continue
         if t[0] == ".v": v = {x: i for i, x in enumerate(t[1:])}
         elif t[0] == "BEGIN": on = True
         elif t[0] == "END": on = False
         elif on:
-            w = tuple(v[x] for x in t[1:]); assert len(set(w)) == len(w)
+            w = tuple(v[x] for x in t[1:])
+            if len(set(w)) != len(w):
+                raise ValueError(f"Duplicate wires in .qc line: {l!r}")
             k = {"H": "h", "X": "x"}.get(t[0]) or (("x", "cx", "ccx")[len(w) - 1] if t[0] in ("tof", "cnot") else ("z", "cz", "ccz")[len(w) - 1] if t[0] in ("Z", "Zd") else None)
-            assert k, l
+            if not k:
+                raise ValueError(f"Unsupported .qc gate line: {l!r}")
             g.append((k, *w))
     return len(v), g
 def read_qasm(p):
     n, g = None, []
-    for l in p.read_text(encoding="ascii").splitlines():
+    for l in p.read_text(encoding="ascii").split("\n"):
         l = l.split("//")[0].strip().rstrip(";")
         if not l or l.startswith(("OPENQASM", "include")): continue
-        op, a = l.split(None, 1); w = tuple(map(int, re.findall(r"\[(\d+)\]", a)))
+        op, a = l.split(None, 1)
+        w_list = []
+        for tok in a.split(","):
+            mw = _RE_WIRE_ARG.fullmatch(tok.strip())
+            if mw is None:
+                raise ValueError(f"Malformed wire operand {tok!r} in {l!r}")
+            w_list.append(int(mw.group(1)))
+        w = tuple(w_list)
         if op == "qreg": n = w[0]
-        else: assert op in ("cx", "h", "t", "tdg", "s", "sdg", "x", "y", "z"), op; g.append((op, *w))
+        else:
+            if op not in ("cx", "h", "t", "tdg", "s", "sdg", "x", "y", "z"):
+                raise ValueError(f"Unsupported gate op: {op!r}")
+            g.append((op, *w))
     return n, g
 
 # ---------- reference map as F2 polynomials (all reference phases are signs) ----------
@@ -110,7 +140,8 @@ def reference_map(n, g):
                 return o
             Q = sub({m for m in Q if not m & ub}); w = [sub(p) for p in w]; live -= {u, piv}; break
         else: raise SystemExit("reference path sum did not close")
-    assert not Q - {0}, "reference has a nonconstant phase"
+    if Q - {0}:
+        raise RuntimeError("reference has a nonconstant phase")
     return w
 
 # ---------- unconditional bounds ----------
@@ -172,7 +203,8 @@ def unconditional(n, w):
         b = t.to_bytes(((1 << n) + 7) // 8, "little"); jb = 1 << j
         for k, y in enumerate(b):
             while y: l = y & -y; val[8 * k + l.bit_length() - 1] |= jb; y ^= l
-    assert len(set(val)) == 1 << n, "reference is not a bijection"
+    if len(set(val)) != (1 << n):
+        raise RuntimeError("reference is not a bijection")
     probes = [(37 * k * k + 11 * k + 5) % (1 << n) for k in range(1, 9)]; A = Basis()
     for a in range(1, 1 << n):
         c = val[a] ^ val[0]
@@ -213,8 +245,10 @@ def edmonds(P):
                 if done: break
             if done: break
             cert = list(prev); cls.append([]); k += 1
-    assert sorted(x for c in cls for x in c) == sorted(P) and all(rank(c) == len(c) for c in cls)
-    assert k == 1 or -(-len(cert) // rank(cert)) >= k, "certificate"
+    if not (sorted(x for c in cls for x in c) == sorted(P) and all(rank(c) == len(c) for c in cls)):
+        raise RuntimeError("Edmonds partition validity check failed")
+    if not (k == 1 or -(-len(cert) // rank(cert)) >= k):
+        raise RuntimeError("Edmonds violator certificate check failed")
     return k, cls, cert
 def signature(P, nv):
     """S as slices: slice i is the symmetric matrix sum p p^T over p with bit i, flattened to an integer."""
@@ -235,7 +269,8 @@ def selector_bound(P, S, nv, sel, G):
     for s in bits(sel):
         B = [r & rest if not sel >> a & 1 else 0 for a, r in enumerate(S[s])]
         if S[s][s]: return None                                     # S_ssi for every i, including i = s
-        assert not any(B[a] >> a & 1 for a in range(nv))            # S_sii = S_ssi
+        if any(B[a] >> a & 1 for a in range(nv)):
+            raise RuntimeError("Selector diagonal invariant S_sii == S_ssi violated")
         r = rank(B); B0 = [x ^ y for x, y in zip(B0, B)]; lo = r + 2 if r else 0; tot += lo; parts.append([s, r, lo])
     r0 = rank(B0); alt = not any(B0[a] >> a & 1 for a in range(nv)); tot += r0 + (1 if r0 and alt else 0)
     return tot, parts, r0
@@ -245,7 +280,8 @@ def fixed(n, g):
     gram = [0] * nv
     for p in P:
         for a in bits(p): gram[a] ^= p
-    assert g_ == rank(gram)
+    if g_ != rank(gram):
+        raise RuntimeError("Gram rank consistency check failed")
     F1 = 2 * r + 1 if g_ == 0 and r else 2 * r - g_
     # F2: choose path bits as selectors, best of deterministic greedy completions
     best = None
@@ -289,7 +325,10 @@ def windows(n, nv, t, P):
                 if u in kill and kill[u] != j + 1: lt[j + 1] |= 1 << kill[u]
             if v in kill: lt[j + 1] |= 1 << kill[v]
         for e in range(m, -1, -1):                                 # the witness order is a linear extension, one sweep closes it
-            for f in bits(lt[e]): assert f > e; lt[e] |= lt[f]
+            for f in bits(lt[e]):
+                if f <= e:
+                    raise RuntimeError("Causal order is not a linear extension")
+                lt[e] |= lt[f]
         new = {v: f for v, c in eat.items() if v not in kill for f in c if all(e == f or lt[e] >> f & 1 for e in c)}
         if not new: break
         kill.update(new)
@@ -300,7 +339,8 @@ def windows(n, nv, t, P):
             for e in range(m + 2):
                 if e == opn[v] or lt[e] >> opn[v] & 1: aft[i] |= 1 << e
             bef[i] |= 1 << kill[v] | lt[kill[v]]
-        assert not aft[i] & bef[i]
+        if aft[i] & bef[i]:
+            raise RuntimeError("Causal window overlap detected")
     best = [(0, [])] + [None] * (m + 1); memo = {}
     for f in range(1, m + 2):
         c = (0, [])
@@ -321,26 +361,62 @@ def coords_of(s, e):
             if h not in B: return v, c
             v ^= B[h][0]; c ^= B[h][1]
         return 0, c
-    for i, v in enumerate(s): v, c = red(v, 1 << i); assert v; B[v.bit_length()] = (v, c)
+    for i, v in enumerate(s):
+        v, c = red(v, 1 << i)
+        if not v:
+            raise RuntimeError("Dependent basis row in coords_of")
+        B[v.bit_length()] = (v, c)
     out = []
-    for v in e: v, c = red(v, 0); assert v == 0; out.append(c)
+    for v in e:
+        v, c = red(v, 0)
+        if v != 0:
+            raise RuntimeError("Target row outside section span in coords_of")
+        out.append(c)
     return out
 
 def run(b):
     n, g = read_qc(LAB / "benchmarks/qc" / (b + ".qc")); w = reference_map(n, g); U = unconditional(n, w); W = []
     for p in sorted((LAB / "circuits").glob(b + "_cx*.qasm")):
-        m, c = read_qasm(p); assert m == n
-        f = fixed(n, c); td = int(re.search(r"_td(\d+)\.qasm", p.name)[1]); W.append(dict(file=f"circuits/{p.name}", sha256=hashlib.sha256(p.read_bytes()).hexdigest(), td=td, **f))
-        assert f["t"] >= U["t_count"] and f["cx"] >= max(U["cx"], f["F5_cx_labels"], f["F6_cx_section_rank"]) and td >= max(U["t_depth"], f["F3_td_edmonds"], f["F4_td_chain"], f["F7_td_ceil"]) and f["odd_parities"] >= max(f["F1_t_isotropy"], f["F2_t_selector"] or 0), p
+        m, c = read_qasm(p)
+        if m != n:
+            raise RuntimeError(f"Qubit count mismatch in {p}: {m} != {n}")
+        f = fixed(n, c)
+        m_td = _RE_TD_NAME.fullmatch(p.name)
+        if m_td is None:
+            raise ValueError(f"Unexpected circuit filename: {p.name}")
+        td = int(m_td.group(1)); W.append(dict(file=f"circuits/{p.name}", sha256=hashlib.sha256(p.read_bytes()).hexdigest(), td=td, **f))
+        if not (f["t"] >= U["t_count"] and f["cx"] >= max(U["cx"], f["F5_cx_labels"], f["F6_cx_section_rank"]) and td >= max(U["t_depth"], f["F3_td_edmonds"], f["F4_td_chain"], f["F7_td_ceil"]) and f["odd_parities"] >= max(f["F1_t_isotropy"], f["F2_t_selector"] or 0)):
+            raise RuntimeError(f"Lower bound consistency check failed for {p}")
     return dict(benchmark=b, qubits=n, reference_qc_sha256=hashlib.sha256((LAB / "benchmarks/qc" / (b + ".qc")).read_bytes()).hexdigest(), unconditional=U, witnesses=W)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("bench", nargs="*"); ap.add_argument("--part-dir", default=str(Path(__file__).resolve().parent / "work")); ap.add_argument("--merge", action="store_true"); a = ap.parse_args()
     D = Path(a.part_dir)
     if a.merge:
-        R = [json.loads((D / f"t4_{b}.json").read_text()) for b in BENCH]; O = Path(__file__).resolve().parent
-        (O / "theorem4_bounds.json").write_text(json.dumps(dict(scopes=__doc__, script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), benchmarks=R), indent=1) + "\n")
+        R = [
+            parse_strict_json(
+                read_regular_file_bytes(D / f"t4_{b}.json", max_bytes=32 * 1024 * 1024),
+                f"t4_{b}.json",
+                max_bytes=32 * 1024 * 1024,
+                max_depth=32,
+            )
+            for b in BENCH
+        ]
+        O = Path(__file__).resolve().parent
+        script_bytes = read_regular_file_bytes(Path(__file__), max_bytes=16 * 1024 * 1024)
+        payload = json.dumps(
+            dict(
+                scopes=THEOREM4_SCOPES_DOC,
+                script_sha256=hashlib.sha256(script_bytes).hexdigest(),
+                benchmarks=R,
+            ),
+            indent=1,
+            allow_nan=False,
+        ) + "\n"
+        (O / "theorem4_bounds.json").write_text(payload, encoding="utf-8")
         for r in R:
             u = r["unconditional"]; print(f"{r['benchmark']:15s} n={r['qubits']:2d} | ANY CIRCUIT cx>={u['cx']} (conn {u['cx_connectivity']}, schmidt {u['cx_wire_schmidt']}) t>={u['t_count']} td>={u['t_depth']}")
             for q in r["witnesses"]: print(f"    {q['file'].split('/')[0][8:]:5s} ({q['cx']},{q['t']},{q['td']})  T: iso {q['F1_t_isotropy']} (r={q['contraction_rank']}, g={q['gram_rank']}) sel {q['F2_t_selector']}  Td: edmonds {q['F3_td_edmonds']} chain {q['F4_td_chain']} ceil {q['F7_td_ceil']}  CX: labels {q['F5_cx_labels']} rank {q['F6_cx_section_rank']}")
     else:
-        for b in a.bench or BENCH: (D / f"t4_{b}.json").write_text(json.dumps(run(b))); print(b, "ok", flush=True)
+        for b in a.bench or BENCH:
+            (D / f"t4_{b}.json").write_text(json.dumps(run(b), allow_nan=False), encoding="utf-8")
+            print(b, "ok", flush=True)

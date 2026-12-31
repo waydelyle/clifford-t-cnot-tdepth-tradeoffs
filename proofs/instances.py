@@ -1,4 +1,6 @@
 """Every archived CNF, rebuilt from its generator. name -> (builder(K,D), K, D, comments)."""
+import sys
+sys.dont_write_bytecode = True
 import re, json
 from enc import *
 import vbe, vbe_ctr8, mm55_tail
@@ -23,5 +25,5 @@ FAM = dict(T1_ccz=(ccz, dict(theorem=1, block="ccz")), T1_rtof=(rtof, dict(theor
 for k in ("closed", "shear", "exact"):
     for n in (3, 4): FAM[f"A_{k}_w{n}"] = (ablock(k, n), dict(theorem="phase_blocks", block=k, wires=n))
 def get(name):
-    f, K, D = re.fullmatch(r"(.*)_cx(\d+)_td(\d+)", name).groups(); K, D = int(K), int(D); b, m = FAM[f]; m = dict(m) if m else dict(theorem=3, block=name)
+    f, K, D = re.fullmatch(r"\A(.*)_cx([0-9]+)_td([0-9]+)\Z", name).groups(); K, D = int(K), int(D); b, m = FAM[f]; m = dict(m) if m else dict(theorem=3, block=name)
     return b, K, D, [f"{k}: {v}" for k, v in dict(m, max_cx=K, max_td=D).items()]
